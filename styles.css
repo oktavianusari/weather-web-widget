@@ -1,0 +1,727 @@
+/* CSS Themes & Variables from hanaveli-web */
+:root {
+  --primary-color: #386A20;
+  --secondary-color: #D7E8CD;
+  --text-color: #1A1C18;
+  --bg-color: #F8FAF6;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --shadow: 0 8px 32px 0 rgba(140, 160, 130, 0.15);
+  
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition-speed: 0.25s;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+}
+
+[data-theme="light2"] {
+  --primary-color: #386A20;
+  --secondary-color: #D7E8CD;
+  --text-color: #1A1C18;
+  --bg-color: #edecf2;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --shadow: 0 8px 32px 0 rgba(140, 160, 130, 0.15);
+}
+
+[data-theme="dark"] {
+  --primary-color: #9CD67D;
+  --secondary-color: #3C4B35;
+  --text-color: #E3E3DC;
+  --bg-color: #0F120D;
+  --card-bg: rgba(25, 30, 22, 0.7);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="sunset"] {
+  --primary-color: #ff9f43;
+  --secondary-color: #293556;
+  --text-color: #ffffff;
+  --bg-color: #1b2647;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="zen"] {
+  --primary-color: #57606f;
+  --secondary-color: #dcdde1;
+  --text-color: #2f3542;
+  --bg-color: #eeeeee;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(47, 53, 66, 0.1);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="vivaldi"] {
+  --primary-color: #ef3939;
+  --secondary-color: #ffe8e8;
+  --text-color: #1e272e;
+  --bg-color: #ffffff;
+  --card-bg: rgba(250, 250, 250, 0.9);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 8px 32px 0 rgba(239, 57, 57, 0.08);
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fullscreen integration within Vivaldi frame */
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* Widget container fills panel completely */
+.widget-container {
+  background: var(--bg-color);
+  width: 100%;
+  height: 100vh;
+  padding: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all var(--transition-speed) ease;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* View panel visibility toggles */
+.view-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.view-panel.hidden {
+  display: none !important;
+}
+
+/* --- MAIN WEATHER VIEW STYLING --- */
+
+/* Header layout (Compact) */
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 6px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.city-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.date-subtitle {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Icons and buttons */
+.btn-icon {
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+[data-theme="dark"] .btn-icon,
+[data-theme="sunset"] .btn-icon {
+  background: rgba(255,255,255,0.06);
+}
+
+.btn-icon:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+/* Compact Hero Area */
+.current-weather-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.1));
+}
+
+.temp-val {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.weather-metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  min-width: 120px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metric-icon {
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+}
+
+.metric-label {
+  opacity: 0.7;
+  flex-grow: 1;
+}
+
+.metric-value {
+  font-weight: 600;
+}
+
+/* Compact Navigation pills */
+.tabs-nav {
+  display: flex;
+  background: rgba(0,0,0,0.03);
+  border-radius: 30px;
+  padding: 3px;
+  margin-top: 2px;
+}
+
+[data-theme="dark"] .tabs-nav,
+[data-theme="sunset"] .tabs-nav {
+  background: rgba(255,255,255,0.04);
+}
+
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+  opacity: 0.7;
+}
+
+.tab-btn.active {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  opacity: 1;
+  font-weight: 600;
+}
+
+.tab-btn:hover:not(.active) {
+  opacity: 1;
+}
+
+/* Forecast layouts */
+.forecast-section {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.forecast-panel-content {
+  display: none;
+  height: 100%;
+}
+
+.forecast-panel-content.active {
+  display: block;
+}
+
+/* Horizontal Scroll Area for Hourly Forecast */
+.hourly-scroll-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.scroll-arrow-btn {
+  position: absolute;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 8px;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.scroll-arrow-btn:hover {
+  opacity: 1;
+  background: var(--secondary-color);
+  transform: scale(1.1);
+}
+
+#btn-scroll-left { left: -2px; }
+#btn-scroll-right { right: -2px; }
+
+/* Hourly Grid Horizontal Roll */
+.hourly-forecast-grid {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 4px 6px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hourly-forecast-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.hourly-col {
+  flex: 0 0 68px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  transition: background var(--transition-speed);
+}
+
+[data-theme="dark"] .hourly-col {
+  background: rgba(25, 30, 22, 0.4);
+}
+
+[data-theme="sunset"] .hourly-col {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hourly-col:hover {
+  background: var(--secondary-color);
+}
+
+.hourly-time {
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.hourly-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.hourly-temp {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hourly-rain {
+  font-size: 9px;
+  opacity: 0.8;
+  color: var(--primary-color);
+}
+
+.hourly-wind-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.wind-arrow {
+  display: inline-block;
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* Daily List (Thin rows, no scrollbar needed as it is capped at 3 days) */
+.daily-forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 2px 0;
+}
+
+.daily-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  transition: background var(--transition-speed);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .daily-row {
+  background: rgba(25, 30, 22, 0.4);
+}
+
+[data-theme="sunset"] .daily-row {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.daily-row:hover {
+  background: var(--secondary-color);
+}
+
+.daily-name {
+  font-weight: 500;
+  width: 75px;
+}
+
+.daily-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.daily-temp {
+  font-weight: 600;
+  width: 65px;
+  text-align: center;
+}
+
+.daily-rain {
+  opacity: 0.8;
+  color: var(--primary-color);
+  width: 45px;
+  text-align: right;
+}
+
+.daily-wind {
+  opacity: 0.8;
+  width: 75px;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* Footer (Extremely compact) */
+.widget-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  opacity: 0.6;
+  border-top: 1px solid var(--card-border);
+  padding-top: 6px;
+  margin-top: auto;
+}
+
+.widget-footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.widget-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- SETTINGS VIEW STYLING --- */
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.settings-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Scrollable settings content */
+.settings-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+  height: calc(100% - 40px);
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-border) transparent;
+  flex-grow: 1;
+  margin-bottom: 8px;
+}
+
+.settings-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.settings-content::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 2px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+[data-theme="dark"] .settings-section {
+  background: rgba(25, 30, 22, 0.4);
+}
+
+[data-theme="sunset"] .settings-section {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.settings-section h3 {
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px dashed var(--card-border);
+  padding-bottom: 4px;
+  opacity: 0.8;
+}
+
+.setting-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-item label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Theme Mode Switch Grid */
+.theme-mode-switch {
+  display: flex;
+  background: rgba(0,0,0,0.03);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+[data-theme="dark"] .theme-mode-switch,
+[data-theme="sunset"] .theme-mode-switch {
+  background: rgba(255,255,255,0.04);
+}
+
+.theme-mode-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: all var(--transition-speed);
+}
+
+.theme-mode-btn.active {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  font-weight: 600;
+}
+
+/* Theme Options Grid */
+.theme-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.theme-btn-light-spec, .theme-btn-dark-spec {
+  background: rgba(0,0,0,0.01);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-speed);
+}
+
+.theme-btn-light-spec:hover, .theme-btn-dark-spec:hover {
+  background: var(--secondary-color);
+}
+
+.theme-btn-light-spec.active, .theme-btn-dark-spec.active {
+  border-color: var(--primary-color);
+  background: var(--secondary-color);
+  font-weight: 600;
+}
+
+.color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.color-dot.default-light { background: #386A20; }
+.color-dot.light2 { background: #edecf2; border: 1px solid #386A20; }
+.color-dot.default-dark { background: #9CD67D; }
+.color-dot.sunset { background: #ff9f43; }
+.color-dot.zen { background: #57606f; }
+.color-dot.vivaldi { background: #ef3939; }
+
+/* Form Controls */
+.form-control {
+  font-family: var(--font-family);
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-color);
+  color: var(--text-color);
+  outline: none;
+  transition: border var(--transition-speed);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+}
+
+.custom-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.custom-input-row input {
+  flex-grow: 1;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  border: none;
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity var(--transition-speed);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Save settings footer area style */
+.settings-actions {
+  padding-top: 4px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.btn-save-settings {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  border: none;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity var(--transition-speed);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.btn-save-settings:hover {
+  opacity: 0.95;
+}
