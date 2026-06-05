@@ -44,6 +44,17 @@
   --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
+/* Vivaldi Sunset Forest Theme (Coded from user screenshot) */
+[data-theme="vivaldi-sunset"] {
+  --primary-color: #ffd043; /* Sun Gold accent */
+  --secondary-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white overlay */
+  --text-color: #ffffff;
+  --bg-color: #35416c; /* Rich Indigo/Slate-Blue background */
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+}
+
 [data-theme="zen"] {
   --primary-color: #57606f;
   --secondary-color: #dcdde1;
@@ -164,7 +175,8 @@ body {
 }
 
 [data-theme="dark"] .btn-icon,
-[data-theme="sunset"] .btn-icon {
+[data-theme="sunset"] .btn-icon,
+[data-theme="vivaldi-sunset"] .btn-icon {
   background: rgba(255,255,255,0.06);
 }
 
@@ -238,7 +250,8 @@ body {
 }
 
 [data-theme="dark"] .tabs-nav,
-[data-theme="sunset"] .tabs-nav {
+[data-theme="sunset"] .tabs-nav,
+[data-theme="vivaldi-sunset"] .tabs-nav {
   background: rgba(255,255,255,0.04);
 }
 
@@ -356,7 +369,8 @@ body {
   background: rgba(25, 30, 22, 0.4);
 }
 
-[data-theme="sunset"] .hourly-col {
+[data-theme="sunset"] .hourly-col,
+[data-theme="vivaldi-sunset"] .hourly-col {
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -428,7 +442,8 @@ body {
   background: rgba(25, 30, 22, 0.4);
 }
 
-[data-theme="sunset"] .daily-row {
+[data-theme="sunset"] .daily-row,
+[data-theme="vivaldi-sunset"] .daily-row {
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -550,7 +565,8 @@ body {
   background: rgba(25, 30, 22, 0.4);
 }
 
-[data-theme="sunset"] .settings-section {
+[data-theme="sunset"] .settings-section,
+[data-theme="vivaldi-sunset"] .settings-section {
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -583,7 +599,8 @@ body {
 }
 
 [data-theme="dark"] .theme-mode-switch,
-[data-theme="sunset"] .theme-mode-switch {
+[data-theme="sunset"] .theme-mode-switch,
+[data-theme="vivaldi-sunset"] .theme-mode-switch {
   background: rgba(255,255,255,0.04);
 }
 
@@ -652,6 +669,7 @@ body {
 .color-dot.light2 { background: #edecf2; border: 1px solid #386A20; }
 .color-dot.default-dark { background: #9CD67D; }
 .color-dot.sunset { background: #ff9f43; }
+.color-dot.vivaldi-sunset { background: #35416c; border: 1px solid #ffd043; }
 .color-dot.zen { background: #57606f; }
 .color-dot.vivaldi { background: #ef3939; }
 

@@ -65,7 +65,7 @@ class WeatherApp {
     this.currentCode = localStorage.getItem("selected_adm4") || "32.75.01.1001";
     this.activeThemeMode = localStorage.getItem("selected_theme_mode") || "auto-mode";
     this.lightTheme = localStorage.getItem("selected_light_theme") || "light2"; // Default Light Mode scheme to Terang 2
-    this.darkTheme = localStorage.getItem("selected_dark_theme") || "sunset"; // Default Dark Mode scheme to Sunset Forest
+    this.darkTheme = localStorage.getItem("selected_dark_theme") || "vivaldi-sunset"; // Default Dark Mode scheme to Vivaldi Sunset Forest
     this.updateInterval = parseInt(localStorage.getItem("selected_update_interval")) || 60;
     this.weatherData = null;
     this.autoUpdateTimer = null;
@@ -159,12 +159,11 @@ class WeatherApp {
   }
   
   determineAutoThemeMode() {
-    const hour = new Date().getHours();
-    // Sunrise 06:00 to Sunset 18:00
-    if (hour >= 6 && hour < 18) {
-      return "light-mode";
-    } else {
+    // Detect prefers-color-scheme (dark or light) from browser/Vivaldi preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
       return "dark-mode";
+    } else {
+      return "light-mode";
     }
   }
   
@@ -221,6 +220,17 @@ class WeatherApp {
   }
   
   registerEvents() {
+    // Listen to changes in Vivaldi prefers-color-scheme media query dynamically
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (this.activeThemeMode === "auto-mode") {
+          this.tempThemeMode = "auto-mode";
+          this.applyThemeState();
+        }
+      });
+    }
+
+    // Open settings view - load saved preferences into temps
     this.btnSettings.addEventListener("click", () => {
       this.tempCode = this.currentCode;
       this.tempThemeMode = this.activeThemeMode;
@@ -235,6 +245,7 @@ class WeatherApp {
       this.viewSettings.classList.remove("hidden");
     });
     
+    // Cancel settings - restore saved active theme state
     this.btnSettingsBack.addEventListener("click", () => {
       this.tempCode = this.currentCode;
       this.tempThemeMode = this.activeThemeMode;
@@ -247,6 +258,7 @@ class WeatherApp {
       this.viewMain.classList.remove("hidden");
     });
     
+    // Save Settings
     this.btnSettingsSave.addEventListener("click", () => {
       const locationChanged = this.currentCode !== this.tempCode;
       const intervalChanged = this.updateInterval !== this.tempUpdateInterval;
