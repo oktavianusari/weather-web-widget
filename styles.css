@@ -335,6 +335,26 @@ body {
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
+/* Settings View specific fixes for Vivaldi Sunset Forest Theme readability */
+[data-theme="vivaldi-sunset"] .theme-mode-btn {
+  color: #cad4f5 !important;
+}
+
+[data-theme="vivaldi-sunset"] .theme-mode-btn.active {
+  background: #4b5585 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="vivaldi-sunset"] .theme-mode-switch {
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-theme="vivaldi-sunset"] .btn-save-settings {
+  background: #4b5585 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
 /* Forecast layouts */
 .forecast-section {
   flex-grow: 1;
@@ -626,7 +646,7 @@ body {
 
 [data-theme="sunset"] .settings-section,
 [data-theme="vivaldi-sunset"] .settings-section {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(25, 25, 25, 0.02);
 }
 
 .settings-section h3 {
