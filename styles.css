@@ -44,15 +44,15 @@
   --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
-/* Vivaldi Sunset Forest Theme (Coded from user screenshot) */
+/* Vivaldi Sunset Forest Theme (Precisely styled from user screenshot) */
 [data-theme="vivaldi-sunset"] {
-  --primary-color: #ffd043; /* Sun Gold accent */
-  --secondary-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white overlay */
+  --primary-color: #4b5585; /* Active tab/button background */
+  --secondary-color: rgba(255, 255, 255, 0.12);
   --text-color: #ffffff;
-  --bg-color: #35416c; /* Rich Indigo/Slate-Blue background */
-  --card-bg: rgba(255, 255, 255, 0.07);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  --bg-color: #3b4676; /* Dominant slate-violet color */
+  --card-bg: transparent; /* Seamless transparent items */
+  --card-border: transparent;
+  --shadow: none;
 }
 
 [data-theme="zen"] {
@@ -112,6 +112,11 @@ body {
   border: none;
   box-shadow: none;
   border-radius: 0;
+}
+
+/* Vivaldi Sunset Forest Container Gradient overrides */
+[data-theme="vivaldi-sunset"] .widget-container {
+  background: linear-gradient(180deg, #3e497a 0%, #252d54 100%) !important;
 }
 
 /* View panel visibility toggles */
@@ -279,6 +284,55 @@ body {
 
 .tab-btn:hover:not(.active) {
   opacity: 1;
+}
+
+/* Vivaldi Sunset Forest Custom Theme styles overrides */
+[data-theme="vivaldi-sunset"] .date-subtitle,
+[data-theme="vivaldi-sunset"] .metric-label,
+[data-theme="vivaldi-sunset"] .hourly-time,
+[data-theme="vivaldi-sunset"] .hourly-rain,
+[data-theme="vivaldi-sunset"] .hourly-wind-row,
+[data-theme="vivaldi-sunset"] .daily-name,
+[data-theme="vivaldi-sunset"] .daily-rain,
+[data-theme="vivaldi-sunset"] .daily-wind {
+  color: #cad4f5 !important;
+  opacity: 1 !important;
+}
+
+[data-theme="vivaldi-sunset"] .tab-btn {
+  color: #cad4f5;
+  opacity: 1;
+}
+
+[data-theme="vivaldi-sunset"] .tab-btn.active {
+  background: #4b5585 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="vivaldi-sunset"] .tabs-nav {
+  background: rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-theme="vivaldi-sunset"] .btn-icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="vivaldi-sunset"] .btn-icon:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+[data-theme="vivaldi-sunset"] .hourly-col,
+[data-theme="vivaldi-sunset"] .daily-row {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-theme="vivaldi-sunset"] .settings-section {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Forecast layouts */
@@ -468,6 +522,11 @@ body {
   text-align: center;
 }
 
+/* Specific temp coloration for Sunset Forest daily row */
+[data-theme="vivaldi-sunset"] .daily-temp {
+  color: #cad4f5 !important;
+}
+
 .daily-rain {
   opacity: 0.8;
   color: var(--primary-color);
@@ -506,7 +565,7 @@ body {
   text-decoration: underline;
 }
 
-/* --- SETTINGS VIEW STYLING --- */
+/* --- SETTINGS VIEW --- */
 .settings-header {
   display: flex;
   justify-content: space-between;
@@ -669,7 +728,7 @@ body {
 .color-dot.light2 { background: #edecf2; border: 1px solid #386A20; }
 .color-dot.default-dark { background: #9CD67D; }
 .color-dot.sunset { background: #ff9f43; }
-.color-dot.vivaldi-sunset { background: #35416c; border: 1px solid #ffd043; }
+.color-dot.vivaldi-sunset { background: #35416c; border: 1px solid #ffffff; }
 .color-dot.zen { background: #57606f; }
 .color-dot.vivaldi { background: #ef3939; }
 
